@@ -62,7 +62,7 @@
       <p>The polynomial basis for degree \(M\) is \(\boldsymbol\phi(\mathbf{x}) = (1,\, x_1, \dots, x_{13},\, x_1^2, \dots, x_{13}^2,\, \dots,\, x_1^M, \dots, x_{13}^M)\): single-variable monomials only, \(1 + 13M\) weights. The Gaussian basis is</p>
       \[ \phi_j(\mathbf{x}) = \exp\!\left(-\frac{\lVert \mathbf{x} - \boldsymbol\mu_j \rVert^2}{2s^2}\right), \quad s = 2, \]
       <p>plus a bias column. The width \(s = 2\) is about half the median distance (4.6) between normalized training points, so each basis function covers a neighbourhood of similar towns.</p>
-      <p><strong>Error.</strong> \(E_{\text{RMS}} = \sqrt{\tfrac{1}{N}\sum_n (y(\mathbf{x}_n) - t_n)^2}\). Cross-validation splits the 100 training towns into 10 consecutive folds of 10. Each fold is held out once, the model is trained on the other 90 (with normalization fixed from all 100), and the reported value is the mean of the 10 validation RMS errors.</p>
+      <p><strong>Error.</strong> \(E_{\text{RMS}} = \sqrt{\tfrac{1}{N}\sum_n (y(\mathbf{x}_n) - t_n)^2}\). Cross-validation splits the 100 training towns into 10 consecutive folds of 10. Each fold is held out once, the model is trained on the other 90, and the reported value is the mean of the 10 validation RMS errors. Everything fitted to data is recomputed inside each fold from its 90 training rows only: the normalization \(\mu, \sigma\) and, in (f), the Gaussian centres. The validation rows are then transformed with those values, so they never influence the model that scores them.</p>
     </section>
 
     <section id="part1">
@@ -145,17 +145,17 @@
         <table>
           <thead><tr><th>\(\lambda\)</th><th>0</th><th>0.01</th><th>0.1</th><th>1</th><th>10</th><th>100</th><th>1000</th></tr></thead>
           <tbody>
-            <tr><td>Mean validation RMS</td><td>472.0</td><td>215.1</td><td>93.8</td><td>50.1</td><td>27.0</td><td>17.3</td><td><strong>6.98</strong></td></tr>
-            <tr><td>Median over folds</td><td>4.49</td><td>4.36</td><td>4.07</td><td>4.20</td><td>4.41</td><td>5.53</td><td>5.77</td></tr>
+            <tr><td>Mean validation RMS</td><td>472.0</td><td>365.9</td><td>180.0</td><td>88.2</td><td>39.4</td><td>26.7</td><td><strong>14.96</strong></td></tr>
+            <tr><td>Median over folds</td><td>4.49</td><td>4.33</td><td>4.10</td><td>4.21</td><td>4.43</td><td>5.42</td><td>6.58</td></tr>
           </tbody>
         </table>
       </div>
       <figure>
-        <img src="media/p1_reg_cv.png" alt="Log-log plot of validation RMS versus lambda. The mean over 10 folds falls steadily from 215 at lambda 0.01 to 6.98 at lambda 1000, marked best. A dashed baseline at 472 shows lambda equals 0. Faint per-fold lines show eight folds flat between 2 and 7 and two folds with errors in the hundreds or thousands that drop sharply as lambda grows.">
+        <img src="media/p1_reg_cv.png" alt="Log-log plot of validation RMS versus lambda. The mean over 10 folds falls steadily from 366 at lambda 0.01 to 15.0 at lambda 1000, marked best. A dashed baseline at 472 shows lambda equals 0. Faint per-fold lines show eight folds roughly flat between 2 and 12 and two folds with errors in the hundreds or thousands that drop sharply as lambda grows.">
         <figcaption>Mean validation RMS (blue) is driven by two folds (faint lines at top). The unregularized \(\lambda = 0\) result, 472.0, is the dashed baseline.</figcaption>
       </figure>
-      <p><strong>Choice: \(\lambda = 1000\)</strong>, which has the lowest mean validation RMS (6.98, compared with 472 unregularized).</p>
-      <p>The per-fold lines show why the mean falls all the way to the largest \(\lambda\). For 8 of the 10 folds the validation error is flat at 2–7 for every \(\lambda\), and slightly favours small values (median best at \(\lambda = 0.1\)). The two outlying folds are the ones that force the polynomial to predict where it has no data. Fold 8 contains every training town with INDUS between 1.32 and 1.96, a gap the remaining points cannot constrain. Fold 10 contains the largest INDUS value, 2.66, which is extrapolation. Only strong regularization keeps the degree-8 curve tame there. That is the right lesson for this split, because 47% of the test set lies beyond the training range, so <strong>I would choose \(\lambda = 1000\)</strong>. Even so, the model is not safe far outside the data: its test RMS is still 2,947 (versus \(2.0 \times 10^{5}\) unregularized), because no penalty stops an 8th power from growing at \(x = 6.7\).</p>
+      <p><strong>Choice: \(\lambda = 1000\)</strong>, which has the lowest mean validation RMS (14.96, compared with 472 unregularized).</p>
+      <p>The per-fold lines show why the mean falls all the way to the largest \(\lambda\). For 8 of the 10 folds the validation error stays between 2 and 12 for every \(\lambda\), and slightly favours small values (median best at \(\lambda = 0.1\)). The two outlying folds are the ones that force the polynomial to predict where it has no data. Fold 8 contains every training town with INDUS between 1.75 and 2.49 (in that fold's normalized units), a gap the remaining points cannot constrain. Fold 10 contains the largest INDUS value, 3.03 against a fold-training maximum of 2.23, which is extrapolation. Only strong regularization keeps the degree-8 curve tame there. That is the right lesson for this split, because 47% of the test set lies beyond the training range, so <strong>I would choose \(\lambda = 1000\)</strong>. Even so, the model is not safe far outside the data: its test RMS is still 2,947 (versus \(2.0 \times 10^{5}\) unregularized), because no penalty stops an 8th power from growing at \(x = 6.7\).</p>
     </section>
 
     <section id="part2">
@@ -179,20 +179,20 @@
       <p><strong>Comment.</strong> Training error falls steadily as \(K\) grows, and drops sharply at \(K = 95\), where 96 weights almost interpolate 100 points. Test error barely moves from 9.8 and stays close to the 9.83 of a constant mean prediction. This is the opposite failure from the polynomials. A Gaussian decays to zero away from its centre, so for a test town unlike every training town all basis functions vanish and the model falls back to the bias, about the training mean. That is the case for 42% of test towns, whose largest basis activation is below 0.01. The Gaussian model therefore cannot blow up the way the polynomial did, but it cannot extrapolate either. The faint lines show the overfitting risk that remains: with other centre draws, test error at \(K = 95\) rises to 11–29, because the nearly interpolating fit is unstable for test towns that sit close to a centre.</p>
 
       <h3 id="f">(f) Regularized fit with 90 basis functions</h3>
-      <p>All features, 90 Gaussian basis functions (the first 90 of the same permutation), first 100 towns, 10-fold cross-validation. The centres stay fixed across folds; only the weights are refit.</p>
+      <p>All features, 90 Gaussian basis functions, first 100 towns, 10-fold cross-validation. In each fold the centres are drawn from that fold's 90 training rows (so every training row is a centre and no validation row is), after normalizing with that fold's \(\mu, \sigma\).</p>
       <div class="table-scroll">
         <table>
           <thead><tr><th>\(\lambda\)</th><th>0</th><th>0.01</th><th>0.1</th><th>1</th><th>10</th><th>100</th><th>1000</th></tr></thead>
           <tbody>
-            <tr><td>Mean validation RMS</td><td>240.9</td><td>3.43</td><td><strong>2.97</strong></td><td>3.14</td><td>3.76</td><td>4.70</td><td>5.50</td></tr>
+            <tr><td>Mean validation RMS</td><td>9.29</td><td><strong>3.37</strong></td><td>3.53</td><td>3.62</td><td>4.10</td><td>4.90</td><td>5.54</td></tr>
           </tbody>
         </table>
       </div>
       <figure>
-        <img src="media/p2_reg_cv.png" alt="Log-log plot of validation RMS versus lambda for 90 Gaussian basis functions. The mean is 3.43 at lambda 0.01, lowest at 2.97 at lambda 0.1, then rises steadily to 5.50 at lambda 1000. The lambda equals 0 baseline is a dashed line far above at 240.9.">
-        <figcaption>A noticeable U-shape: too little regularization overfits, too much underfits. The unregularized baseline (240.9) is the dashed line.</figcaption>
+        <img src="media/p2_reg_cv.png" alt="Log-log plot of validation RMS versus lambda for 90 Gaussian basis functions. The mean is lowest at 3.37 at lambda 0.01, then rises steadily to 5.54 at lambda 1000. The lambda equals 0 baseline is a dashed line above at 9.3.">
+        <figcaption>Any small penalty removes most of the unregularized error (dashed, 9.3); beyond that, more penalty only underfits.</figcaption>
       </figure>
-      <p><strong>Choice: \(\lambda = 0.1\)</strong> (mean validation RMS 2.97). Here cross-validation gives a textbook bias–variance curve. With \(\lambda = 0\), 91 weights are fit to 90 points in each fold, so the solution interpolates the training points with huge, cancelling weights, and the validation error is 240.9. Even \(\lambda = 0.01\) removes almost all of that (3.43). Past \(\lambda = 0.1\) the penalty starts to flatten the fit, and error rises steadily to 5.50. The curve is much smoother than in (d), because the Gaussian model's errors stay bounded when a fold has unusual towns.</p>
+      <p><strong>Choice: \(\lambda = 0.01\)</strong> (mean validation RMS 3.37). With \(\lambda = 0\), 91 weights are fit to 90 points in each fold, so the solution interpolates the training points with large, cancelling weights, and the validation error is 9.29, no better than predicting the mean. A penalty of 0.01 removes most of that. Larger \(\lambda\) flattens the fit, and error rises steadily to 5.54. This is a true minimum, not the edge of the grid: \(\lambda = 0.001\) gives 4.19. The curve is much smoother than in (d), because the Gaussian model's errors stay bounded when a fold has unusual towns.</p>
     </section>
 
     <section id="code">
@@ -216,9 +216,14 @@ def load(path=os.path.join(os.path.dirname(os.path.abspath(__file__)), &quot;..&
     return data[:, :13], data[:, 13]
 
 
-def normalize(X_train, X_test):
-    mu, sd = X_train.mean(0), X_train.std(0)
+def stats(X):
+    mu, sd = X.mean(0), X.std(0)
     sd[sd == 0] = 1   # CHAS is 0 for all of the first 100 towns
+    return mu, sd
+
+
+def normalize(X_train, X_test):
+    mu, sd = stats(X_train)
     return (X_train - mu) / sd, (X_test - mu) / sd, mu, sd
 
 
@@ -249,11 +254,14 @@ def rms(Phi, w, t):
     return np.sqrt(np.mean((Phi @ w - t) ** 2))
 
 
-def cross_validate(design, X, t, lambdas=LAMBDAS, k=10):
+def cross_validate(make_design, X, t, lambdas=LAMBDAS, k=10):
+    &quot;&quot;&quot;X is raw (unnormalized). make_design(X_fold_train) builds the basis from the fold&#x27;s
+    training rows only (normalization, centres), so no validation row leaks into it.&quot;&quot;&quot;
     folds = np.array_split(np.arange(len(X)), k)
     errs = np.zeros((len(lambdas), k))
     for j, val in enumerate(folds):
         tr = np.setdiff1d(np.arange(len(X)), val)
+        design = make_design(X[tr])
         Phi_tr, Phi_val = design(X[tr]), design(X[val])
         for i, lam in enumerate(lambdas):
             errs[i, j] = rms(Phi_val, fit(Phi_tr, t[tr], lam), t[val])
@@ -280,8 +288,12 @@ def polynomial_regression_1d_vis(degree, feature=FEATURE):
 
 
 def polynomial_regression_reg(degree=8, feature=FEATURE, lambdas=LAMBDAS):
-    Xtr, ttr, _, _, _, _ = split(*load())
-    return cross_validate(lambda X: poly_design(X[:, feature], degree), Xtr, ttr, lambdas)
+    X, t = load()
+
+    def make_design(Xf):
+        mu, sd = stats(Xf)   # from the fold&#x27;s 90 training rows
+        return lambda X: poly_design(((X - mu) / sd)[:, feature], degree)
+    return cross_validate(make_design, X[:N_TRAIN], t[:N_TRAIN], lambdas)
 
 
 def centers(Xtr, K, seed=SEED):
@@ -300,9 +312,13 @@ def gaussian_regression(Ks=range(5, 100, 10), seed=SEED):
 
 
 def gaussian_regression_reg(K=90, lambdas=LAMBDAS, seed=SEED):
-    Xtr, ttr, _, _, _, _ = split(*load())
-    mu = centers(Xtr, K, seed)
-    return cross_validate(lambda X: gauss_design(X, mu), Xtr, ttr, lambdas)
+    X, t = load()
+
+    def make_design(Xf):
+        mu, sd = stats(Xf)   # normalization and centres from the fold&#x27;s 90 training rows
+        c = centers((Xf - mu) / sd, K, seed)
+        return lambda X: gauss_design((X - mu) / sd, c)
+    return cross_validate(make_design, X[:N_TRAIN], t[:N_TRAIN], lambdas)
 
 
 if __name__ == &quot;__main__&quot;:

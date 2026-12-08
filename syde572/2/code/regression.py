@@ -14,9 +14,14 @@ def load(path=os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "ho
     return data[:, :13], data[:, 13]
 
 
-def normalize(X_train, X_test):
-    mu, sd = X_train.mean(0), X_train.std(0)
+def stats(X):
+    mu, sd = X.mean(0), X.std(0)
     sd[sd == 0] = 1   # CHAS is 0 for all of the first 100 towns
+    return mu, sd
+
+
+def normalize(X_train, X_test):
+    mu, sd = stats(X_train)
     return (X_train - mu) / sd, (X_test - mu) / sd, mu, sd
 
 
@@ -47,11 +52,14 @@ def rms(Phi, w, t):
     return np.sqrt(np.mean((Phi @ w - t) ** 2))
 
 
-def cross_validate(design, X, t, lambdas=LAMBDAS, k=10):
+def cross_validate(make_design, X, t, lambdas=LAMBDAS, k=10):
+    """X is raw (unnormalized). make_design(X_fold_train) builds the basis from the fold's
+    training rows only (normalization, centres), so no validation row leaks into it."""
     folds = np.array_split(np.arange(len(X)), k)
     errs = np.zeros((len(lambdas), k))
     for j, val in enumerate(folds):
         tr = np.setdiff1d(np.arange(len(X)), val)
+        design = make_design(X[tr])
         Phi_tr, Phi_val = design(X[tr]), design(X[val])
         for i, lam in enumerate(lambdas):
             errs[i, j] = rms(Phi_val, fit(Phi_tr, t[tr], lam), t[val])
@@ -78,8 +86,12 @@ def polynomial_regression_1d_vis(degree, feature=FEATURE):
 
 
 def polynomial_regression_reg(degree=8, feature=FEATURE, lambdas=LAMBDAS):
-    Xtr, ttr, _, _, _, _ = split(*load())
-    return cross_validate(lambda X: poly_design(X[:, feature], degree), Xtr, ttr, lambdas)
+    X, t = load()
+
+    def make_design(Xf):
+        mu, sd = stats(Xf)   # from the fold's 90 training rows
+        return lambda X: poly_design(((X - mu) / sd)[:, feature], degree)
+    return cross_validate(make_design, X[:N_TRAIN], t[:N_TRAIN], lambdas)
 
 
 def centers(Xtr, K, seed=SEED):
@@ -98,9 +110,13 @@ def gaussian_regression(Ks=range(5, 100, 10), seed=SEED):
 
 
 def gaussian_regression_reg(K=90, lambdas=LAMBDAS, seed=SEED):
-    Xtr, ttr, _, _, _, _ = split(*load())
-    mu = centers(Xtr, K, seed)
-    return cross_validate(lambda X: gauss_design(X, mu), Xtr, ttr, lambdas)
+    X, t = load()
+
+    def make_design(Xf):
+        mu, sd = stats(Xf)   # normalization and centres from the fold's 90 training rows
+        c = centers((Xf - mu) / sd, K, seed)
+        return lambda X: gauss_design((X - mu) / sd, c)
+    return cross_validate(make_design, X[:N_TRAIN], t[:N_TRAIN], lambdas)
 
 
 if __name__ == "__main__":
