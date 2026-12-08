@@ -1,0 +1,5 @@
+numpy
+matplotlib
+# for real/ (simple_rl runs); also clone the repo for its examples/ folder
+pygame
+simple_rl @ git+https://github.com/neevparikh/simple_rl.git@bae31b5

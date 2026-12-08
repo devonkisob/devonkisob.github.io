@@ -1,0 +1,438 @@
+$ python value_iteration_update_viz_example.py -w 4 -H 4 -il '(1,1)' -gl '[(4,4)]' -ll '[(4,3)]' -W '[(1,2)]' -g 0.95
+Took 0.0820 seconds
+[0008 iterations shown]
+
+$ python value_iteration_update_viz_example.py -w 4 -H 4 -il '(1,1)' -gl '[(4,4)]' -ll '[(4,3)]' -W '[(1,2)]' -g 0.9
+Took 0.0828 seconds
+[0007 iterations shown]
+
+$ python value_iteration_update_viz_example.py -w 4 -H 4 -il '(1,1)' -gl '[(4,4)]' -ll '[(4,3)]' -W '[(1,2)]' -g 0.7
+Took 0.0812 seconds
+[0007 iterations shown]
+
+$ python value_iteration_update_viz_example.py -w 4 -H 4 -il '(1,1)' -gl '[(4,4)]' -ll '[(4,3)]' -W '[(1,2)]' -g 0.1
+Took 0.0807 seconds
+[0004 iterations shown]
+
+$ python value_iteration_update_viz_example.py -w 4 -H 4 -il '(1,1)' -gl '[(4,4)]' -ll '[(4,3)]' -W '[(1,2)]' -g 0.001
+Took 0.0807 seconds
+[0003 iterations shown]
+
+$ python value_iteration_update_viz_example.py -w 4 -H 4 -il '(1,1)' -gl '[(4,4)]' -ll '[(4,3)]' -W '[(1,2)]' -g 1
+Took 0.0831 seconds
+[0008 iterations shown]
+
+$ python value_iteration_update_viz_example.py -w 4 -H 4 -il '(1,1)' -gl '[(4,4)]' -ll '[]' -W '[(1,2),(2,1),(2,2)]' -g 1
+Took 0.2756 seconds
+[0500 iterations shown]
+
+$ python value_iteration_update_viz_example.py -w 4 -H 4 -il '(1,1)' -gl '[(4,4)]' -ll '[(4,3)]' -W '[(1,2)]' -d 1
+Took 0.0789 seconds
+[0001 iterations shown]
+
+$ python value_iteration_update_viz_example.py -w 4 -H 4 -il '(1,1)' -gl '[(4,4)]' -ll '[(4,3)]' -W '[(1,2)]' -d 0.1
+Took 0.0803 seconds
+[0004 iterations shown]
+
+$ python value_iteration_update_viz_example.py -w 4 -H 4 -il '(1,1)' -gl '[(4,4)]' -ll '[(4,3)]' -W '[(1,2)]' -d 0.01
+Took 0.0818 seconds
+[0006 iterations shown]
+
+$ python value_iteration_update_viz_example.py -w 4 -H 4 -il '(1,1)' -gl '[(4,4)]' -ll '[(4,3)]' -W '[(1,2)]' -d 0.001
+Took 0.1031 seconds
+[0007 iterations shown]
+
+$ python value_iteration_update_viz_example.py -w 4 -H 4 -il '(1,1)' -gl '[(4,4)]' -ll '[(4,3)]' -W '[(1,2)]' -d 0.0001
+Took 0.0844 seconds
+[0008 iterations shown]
+
+$ python value_iteration_update_viz_example.py -w 4 -H 4 -il '(1,1)' -gl '[(4,4)]' -ll '[]' -W '[(1,2),(2,1),(2,2)]'
+Took 0.1220 seconds
+[0136 iterations shown]
+
+$ python value_iteration_update_viz_example.py -w 5 -H 5
+Took 0.1727 seconds
+[0008 iterations shown]
+
+$ python value_iteration_update_viz_example.py -w 5 -H 5
+Took 0.2231 seconds
+[0007 iterations shown]
+
+$ python value_iteration_update_viz_example.py -w 5 -H 5
+Took 0.1362 seconds
+[0008 iterations shown]
+
+$ python value_iteration_update_viz_example.py -w 10 -H 10
+Took 0.6323 seconds
+[0013 iterations shown]
+
+$ python value_iteration_update_viz_example.py -w 10 -H 10
+Took 0.6492 seconds
+[0013 iterations shown]
+
+$ python value_iteration_update_viz_example.py -w 10 -H 10
+Took 0.6148 seconds
+[0013 iterations shown]
+
+$ python value_iteration_update_viz_example.py -w 15 -H 15
+Took 1.5175 seconds
+[0019 iterations shown]
+
+$ python value_iteration_update_viz_example.py -w 15 -H 15
+Took 1.7421 seconds
+[0019 iterations shown]
+
+$ python value_iteration_update_viz_example.py -w 15 -H 15
+Took 1.7446 seconds
+[0019 iterations shown]
+
+$ python value_iteration_update_viz_example.py -w 20 -H 20
+Took 2.7789 seconds
+[0029 iterations shown]
+
+$ python value_iteration_update_viz_example.py -w 20 -H 20
+Took 3.7537 seconds
+[0029 iterations shown]
+
+$ python value_iteration_update_viz_example.py -w 20 -H 20
+Took 2.8316 seconds
+[0030 iterations shown]
+
+$ python value_iteration_update_viz_example.py -w 25 -H 25
+Took 4.8770 seconds
+[0040 iterations shown]
+
+$ python value_iteration_update_viz_example.py -w 25 -H 25
+Took 4.4576 seconds
+[0040 iterations shown]
+
+$ python value_iteration_update_viz_example.py -w 25 -H 25
+Took 5.8654 seconds
+[0040 iterations shown]
+
+$ python q_learning_viz_example.py -m policy
+
+
+$ python q_learning_viz_example.py -m agent
+	steps : 200
+	track_disc_reward : False
+
+Random is learning.
+  Instance 1 of 5.
+  Instance 2 of 5.
+  Instance 3 of 5.
+  Instance 4 of 5.
+  Instance 5 of 5.
+
+Q-learning is learning.
+  Instance 1 of 5.
+  Instance 2 of 5.
+  Instance 3 of 5.
+  Instance 4 of 5.
+  Instance 5 of 5.
+
+
+--- TIMES ---
+Random agent took 0.15 seconds.
+Q-learning agent took 0.34 seconds.
+-------------
+
+	Random: -594.9 (conf_interv: 22.49 )
+	Q-learning: -487.92 (conf_interv: 14.12 )
+
+$ python q_learning_viz_example.py -m agent -ep 0.01
+	steps : 200
+	track_disc_reward : False
+
+Random is learning.
+  Instance 1 of 5.
+  Instance 2 of 5.
+  Instance 3 of 5.
+  Instance 4 of 5.
+  Instance 5 of 5.
+
+Q-learning is learning.
+  Instance 1 of 5.
+  Instance 2 of 5.
+  Instance 3 of 5.
+  Instance 4 of 5.
+  Instance 5 of 5.
+
+
+--- TIMES ---
+Random agent took 0.14 seconds.
+Q-learning agent took 0.31 seconds.
+-------------
+
+	Random: -593.56 (conf_interv: 23.78 )
+	Q-learning: -488.32 (conf_interv: 11.21 )
+
+$ python q_learning_viz_example.py -m agent -ep 0.5
+	steps : 200
+	track_disc_reward : False
+
+Random is learning.
+  Instance 1 of 5.
+  Instance 2 of 5.
+  Instance 3 of 5.
+  Instance 4 of 5.
+  Instance 5 of 5.
+
+Q-learning is learning.
+  Instance 1 of 5.
+  Instance 2 of 5.
+  Instance 3 of 5.
+  Instance 4 of 5.
+  Instance 5 of 5.
+
+
+--- TIMES ---
+Random agent took 0.21 seconds.
+Q-learning agent took 0.29 seconds.
+-------------
+
+	Random: -613.02 (conf_interv: 23.58 )
+	Q-learning: -342.24 (conf_interv: 10.52 )
+
+$ python q_learning_viz_example.py -m agent -ep 0.99
+	steps : 200
+	track_disc_reward : False
+
+Random is learning.
+  Instance 1 of 5.
+  Instance 2 of 5.
+  Instance 3 of 5.
+  Instance 4 of 5.
+  Instance 5 of 5.
+
+Q-learning is learning.
+  Instance 1 of 5.
+  Instance 2 of 5.
+  Instance 3 of 5.
+  Instance 4 of 5.
+  Instance 5 of 5.
+
+
+--- TIMES ---
+Random agent took 0.14 seconds.
+Q-learning agent took 0.4 seconds.
+-------------
+
+	Random: -582.24 (conf_interv: 23.69 )
+	Q-learning: -552.52 (conf_interv: 16.41 )
+
+$ python q_learning_viz_example.py -m agent -ep 1
+	steps : 200
+	track_disc_reward : False
+
+Random is learning.
+  Instance 1 of 5.
+  Instance 2 of 5.
+  Instance 3 of 5.
+  Instance 4 of 5.
+  Instance 5 of 5.
+
+Q-learning is learning.
+  Instance 1 of 5.
+  Instance 2 of 5.
+  Instance 3 of 5.
+  Instance 4 of 5.
+  Instance 5 of 5.
+
+
+--- TIMES ---
+Random agent took 0.14 seconds.
+Q-learning agent took 0.43 seconds.
+-------------
+
+	Random: -584.24 (conf_interv: 29.38 )
+	Q-learning: -613.32 (conf_interv: 10.23 )
+
+$ python q_learning_viz_example.py -m agent -ep 0
+	steps : 200
+	track_disc_reward : False
+
+Random is learning.
+  Instance 1 of 5.
+  Instance 2 of 5.
+  Instance 3 of 5.
+  Instance 4 of 5.
+  Instance 5 of 5.
+
+Q-learning is learning.
+  Instance 1 of 5.
+  Instance 2 of 5.
+  Instance 3 of 5.
+  Instance 4 of 5.
+  Instance 5 of 5.
+
+
+--- TIMES ---
+Random agent took 0.23 seconds.
+Q-learning agent took 0.29 seconds.
+-------------
+
+	Random: -581.68 (conf_interv: 32.46 )
+	Q-learning: -497.12 (conf_interv: 22.57 )
+
+$ python q_learning_viz_example.py -m agent -a 0.01
+	steps : 200
+	track_disc_reward : False
+
+Random is learning.
+  Instance 1 of 5.
+  Instance 2 of 5.
+  Instance 3 of 5.
+  Instance 4 of 5.
+  Instance 5 of 5.
+
+Q-learning is learning.
+  Instance 1 of 5.
+  Instance 2 of 5.
+  Instance 3 of 5.
+  Instance 4 of 5.
+  Instance 5 of 5.
+
+
+--- TIMES ---
+Random agent took 0.14 seconds.
+Q-learning agent took 0.42 seconds.
+-------------
+
+	Random: -586.9 (conf_interv: 21.49 )
+	Q-learning: -729.36 (conf_interv: 27.7 )
+
+$ python q_learning_viz_example.py -m agent -a 0.5
+	steps : 200
+	track_disc_reward : False
+
+Random is learning.
+  Instance 1 of 5.
+  Instance 2 of 5.
+  Instance 3 of 5.
+  Instance 4 of 5.
+  Instance 5 of 5.
+
+Q-learning is learning.
+  Instance 1 of 5.
+  Instance 2 of 5.
+  Instance 3 of 5.
+  Instance 4 of 5.
+  Instance 5 of 5.
+
+
+--- TIMES ---
+Random agent took 0.18 seconds.
+Q-learning agent took 0.25 seconds.
+-------------
+
+	Random: -589.74 (conf_interv: 37.43 )
+	Q-learning: -365.88 (conf_interv: 14.06 )
+
+$ python q_learning_viz_example.py -m agent -a 0.99
+	steps : 200
+	track_disc_reward : False
+
+Random is learning.
+  Instance 1 of 5.
+  Instance 2 of 5.
+  Instance 3 of 5.
+  Instance 4 of 5.
+  Instance 5 of 5.
+
+Q-learning is learning.
+  Instance 1 of 5.
+  Instance 2 of 5.
+  Instance 3 of 5.
+  Instance 4 of 5.
+  Instance 5 of 5.
+
+
+--- TIMES ---
+Random agent took 0.23 seconds.
+Q-learning agent took 0.2 seconds.
+-------------
+
+	Random: -562.92 (conf_interv: 44.92 )
+	Q-learning: -273.88 (conf_interv: 8.68 )
+
+$ python q_learning_viz_example.py -m agent -ex softmax
+	steps : 200
+	track_disc_reward : False
+
+Random is learning.
+  Instance 1 of 5.
+  Instance 2 of 5.
+  Instance 3 of 5.
+  Instance 4 of 5.
+  Instance 5 of 5.
+
+Q-learning-softmax is learning.
+  Instance 1 of 5.
+  Instance 2 of 5.
+  Instance 3 of 5.
+  Instance 4 of 5.
+  Instance 5 of 5.
+
+
+--- TIMES ---
+Random agent took 0.14 seconds.
+Q-learning-softmax agent took 0.68 seconds.
+-------------
+
+	Random: -609.72 (conf_interv: 19.05 )
+	Q-learning-softmax: -553.92 (conf_interv: 22.26 )
+
+$ python q_learning_viz_example.py -m agent -an
+	steps : 200
+	track_disc_reward : False
+
+Random is learning.
+  Instance 1 of 5.
+  Instance 2 of 5.
+  Instance 3 of 5.
+  Instance 4 of 5.
+  Instance 5 of 5.
+
+Q-learning is learning.
+  Instance 1 of 5.
+  Instance 2 of 5.
+  Instance 3 of 5.
+  Instance 4 of 5.
+  Instance 5 of 5.
+
+
+--- TIMES ---
+Random agent took 0.17 seconds.
+Q-learning agent took 0.44 seconds.
+-------------
+
+	Random: -602.14 (conf_interv: 33.32 )
+	Q-learning: -481.46 (conf_interv: 11.03 )
+
+$ python q_learning_viz_example.py -m agent -W '[(2, 1), (3, 1), (4, 1), (10, 1), (6, 2), (7, 2), (8, 2), (9, 2), (10, 2), (1, 3), (2, 3), (4, 3), (1, 4), (2, 4), (4, 4), (5, 4), (6, 4), (10, 4), (1, 5), (4, 5), (5, 5), (6, 5), (7, 5), (9, 5), (10, 5), (1, 6), (4, 6), (5, 6), (6, 6), (7, 6), (8, 6), (9, 6), (10, 6), (1, 7), (7, 7), (8, 7), (9, 7), (10, 7), (4, 8), (5, 8), (7, 8), (1, 9), (2, 9), (3, 9), (4, 9), (5, 9), (7, 9), (9, 9), (10, 9), (1, 10), (2, 10), (3, 10), (9, 10), (10, 10), (1, 2), (2, 2)]'
+	steps : 200
+	track_disc_reward : False
+
+Random is learning.
+  Instance 1 of 5.
+  Instance 2 of 5.
+  Instance 3 of 5.
+  Instance 4 of 5.
+  Instance 5 of 5.
+
+Q-learning is learning.
+  Instance 1 of 5.
+  Instance 2 of 5.
+  Instance 3 of 5.
+  Instance 4 of 5.
+  Instance 5 of 5.
+
+
+--- TIMES ---
+Random agent took 0.25 seconds.
+Q-learning agent took 0.94 seconds.
+-------------
+
+	Random: -1200.0 (conf_interv: 0.0 )
+	Q-learning: -1200.0 (conf_interv: 0.0 )

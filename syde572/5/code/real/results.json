@@ -1,0 +1,163 @@
+{
+ "vi_gamma_0.95": {
+  "seconds": 0.082,
+  "iterations": 8
+ },
+ "vi_gamma_0.9": {
+  "seconds": 0.0828,
+  "iterations": 7
+ },
+ "vi_gamma_0.7": {
+  "seconds": 0.0812,
+  "iterations": 7
+ },
+ "vi_gamma_0.1": {
+  "seconds": 0.0807,
+  "iterations": 4
+ },
+ "vi_gamma_0.001": {
+  "seconds": 0.0807,
+  "iterations": 3
+ },
+ "vi_gamma_1": {
+  "seconds": 0.0831,
+  "iterations": 8
+ },
+ "vi_gamma_1_blocked": {
+  "seconds": 0.2756,
+  "iterations": 500
+ },
+ "vi_delta_1": {
+  "seconds": 0.0789,
+  "iterations": 1
+ },
+ "vi_delta_0.1": {
+  "seconds": 0.0803,
+  "iterations": 4
+ },
+ "vi_delta_0.01": {
+  "seconds": 0.0818,
+  "iterations": 6
+ },
+ "vi_delta_0.001": {
+  "seconds": 0.1031,
+  "iterations": 7
+ },
+ "vi_delta_0.0001": {
+  "seconds": 0.0844,
+  "iterations": 8
+ },
+ "vi_blocked": {
+  "seconds": 0.122,
+  "iterations": 136
+ },
+ "vi_size_5_0": {
+  "seconds": 0.1727,
+  "iterations": 8
+ },
+ "vi_size_5_1": {
+  "seconds": 0.2231,
+  "iterations": 7
+ },
+ "vi_size_5_2": {
+  "seconds": 0.1362,
+  "iterations": 8
+ },
+ "vi_size_10_0": {
+  "seconds": 0.6323,
+  "iterations": 13
+ },
+ "vi_size_10_1": {
+  "seconds": 0.6492,
+  "iterations": 13
+ },
+ "vi_size_10_2": {
+  "seconds": 0.6148,
+  "iterations": 13
+ },
+ "vi_size_15_0": {
+  "seconds": 1.5175,
+  "iterations": 19
+ },
+ "vi_size_15_1": {
+  "seconds": 1.7421,
+  "iterations": 19
+ },
+ "vi_size_15_2": {
+  "seconds": 1.7446,
+  "iterations": 19
+ },
+ "vi_size_20_0": {
+  "seconds": 2.7789,
+  "iterations": 29
+ },
+ "vi_size_20_1": {
+  "seconds": 3.7537,
+  "iterations": 29
+ },
+ "vi_size_20_2": {
+  "seconds": 2.8316,
+  "iterations": 30
+ },
+ "vi_size_25_0": {
+  "seconds": 4.877,
+  "iterations": 40
+ },
+ "vi_size_25_1": {
+  "seconds": 4.4576,
+  "iterations": 40
+ },
+ "vi_size_25_2": {
+  "seconds": 5.8654,
+  "iterations": 40
+ },
+ "q_policy": {},
+ "q_default": {
+  "Random": -594.9,
+  "Q-learning": -487.92
+ },
+ "q_epsilon_0.01": {
+  "Random": -593.56,
+  "Q-learning": -488.32
+ },
+ "q_epsilon_0.5": {
+  "Random": -613.02,
+  "Q-learning": -342.24
+ },
+ "q_epsilon_0.99": {
+  "Random": -582.24,
+  "Q-learning": -552.52
+ },
+ "q_epsilon_1": {
+  "Random": -584.24,
+  "Q-learning": -613.32
+ },
+ "q_epsilon_0": {
+  "Random": -581.68,
+  "Q-learning": -497.12
+ },
+ "q_alpha_0.01": {
+  "Random": -586.9,
+  "Q-learning": -729.36
+ },
+ "q_alpha_0.5": {
+  "Random": -589.74,
+  "Q-learning": -365.88
+ },
+ "q_alpha_0.99": {
+  "Random": -562.92,
+  "Q-learning": -273.88
+ },
+ "q_softmax": {
+  "Random": -609.72,
+  "Q-learning-softmax": -553.92
+ },
+ "q_anneal": {
+  "Random": -602.14,
+  "Q-learning": -481.46
+ },
+ "q_blocked": {
+  "Random": -1200.0,
+  "Q-learning": -1200.0
+ }
+}
